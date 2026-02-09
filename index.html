@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.container {
+    background: rgba(255,255,255,0.95);
+    padding: 30px 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    max-width: 430px;
+    z-index: 10;
+}
+
+h1 {
+    color: #e6005c;
+    font-size: 2rem;
+}
+
+button {
+    font-size: 1.05rem;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    margin: 8px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #ff3366;
+    color: white;
+}
+
+#noBtn {
+    background: #ccc;
+    position: absolute;
+}
+
+.optionBtn {
+    background: #ffe6ee;
+    color: #e6005c;
+    width: 90%;
+}
+
+.hidden {
+    display: none;
+}
+
+.result {
+    font-size: 1.2rem;
+    margin-top: 15px;
+}
+
+.correct { color: green; }
+.wrong { color: #e6005c; }
+
+.heart {
+    position: absolute;
+    color: rgba(255,0,100,0.7);
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Start -->
+<div class="container" id="valentineBox">
+    <h1>Will you be my Valentine? 💘</h1>
+    <p>— From <b>Mounika ❤️</b></p>
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 🙈</button>
+</div>
+
+<!-- Quiz -->
+<div class="container hidden" id="quizBox">
+    <h1 id="quizQuestion"></h1>
+    <div id="options"></div>
+    <div id="result" class="result"></div>
+</div>
+
+<!-- Final -->
+<div class="container hidden" id="finalBox">
+    💖 I knew you’d remember our story, Vasanth 💖<br><br>
+    Let’s make this Valentine special ❤️<br><br>
+    📅 <b>Feb 14</b><br>
+    📍 <b>Olive Garden</b><br>
+    ⏰ <b>8:00 PM</b> 🍝<br><br>
+    Forever yours,<br>
+    <b>Mounika ❤️</b>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const valentineBox = document.getElementById("valentineBox");
+const quizBox = document.getElementById("quizBox");
+const quizQuestion = document.getElementById("quizQuestion");
+const optionsDiv = document.getElementById("options");
+const resultDiv = document.getElementById("result");
+const finalBox = document.getElementById("finalBox");
+
+// No button runs away 😜
+function moveNo() {
+    noBtn.style.left = Math.random() * (window.innerWidth - 150) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+}
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+// 💖 QUIZ QUESTIONS
+const quiz = [
+    {
+        question: "When did Mounika & Vasanth first meet? 💫",
+        options: ["Oct 8", "Sep 8", "Nov 8"],
+        answer: "Oct 8"
+    },
+    {
+        question: "When did Mounika first propose to Vasanth? 💍",
+        options: ["Oct 9", "Nov 9", "Dec 9"],
+        answer: "Nov 9"
+    },
+    {
+        question: "Who proposed first? 😏",
+        options: ["Mounika ❤️", "Vasanth 😎", "Both together"],
+        answer: "Mounika ❤️"
+    },
+    {
+        question: "Who fell in love first? 💕",
+        options: ["Mounika", "Vasanth", "Both at the same time"],
+        answer: "Mounika"
+    },
+    {
+        question: "Who annoys the other more? 😜",
+        options: ["Mounika 😇", "Vasanth 😝", "Both equally"],
+        answer: "Both equally"
+    },
+    {
+        question: "Who loves the other more? ❤️",
+        options: ["Mounika", "Vasanth", "Infinity ♾️"],
+        answer: "Infinity ♾️"
+    },
+    {
+        question: "Will you make more beautiful memories with Mounika? 💖",
+        options: ["Yes, always ❤️", "Forever ♾️", "100% Yes 🥰"],
+        answer: "Yes, always ❤️"
+    }
+];
+
+let current = 0;
+
+// Start quiz
+yesBtn.onclick = () => {
+    valentineBox.classList.add("hidden");
+    quizBox.classList.remove("hidden");
+    loadQuestion();
+};
+
+function loadQuestion() {
+    resultDiv.innerHTML = "";
+    optionsDiv.innerHTML = "";
+    quizQuestion.innerText = quiz[current].question;
+
+    quiz[current].options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "optionBtn";
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(opt);
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(selected) {
+    if (selected === quiz[current].answer) {
+        resultDiv.innerHTML = "Correct ❤️ You know us so well 🥰";
+        resultDiv.className = "result correct";
+    } else {
+        resultDiv.innerHTML = "Wrong 😜 But Mounika still loves you ❤️";
+        resultDiv.className = "result wrong";
+    }
+
+    setTimeout(() => {
+        current++;
+        if (current < quiz.length) {
+            loadQuestion();
+        } else {
+            quizBox.classList.add("hidden");
+            finalBox.classList.remove("hidden");
+        }
+    }, 1500);
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
+
+
